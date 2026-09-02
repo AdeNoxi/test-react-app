@@ -6,7 +6,11 @@ export default {
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily:{
+        sans:["SF Arabic", "SF Pro", system-ui, -apple-system],
+      },
+    },
   },
   plugins: [],
 }

@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+ssh-add
+ssh-add.pub
+plugins
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +25,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+sf-arabic.ttf
+sf-pro.ttf
