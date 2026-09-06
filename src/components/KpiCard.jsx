@@ -10,7 +10,7 @@ export default function KpiCard({title, value, icon}) {
                 </div>
             </div>
 
-            <div className="mt-3 text-2xl font-semilbold">
+            <div className="mt-3 text-2xl font-semibold">
                 {value}
             </div>
         </div>

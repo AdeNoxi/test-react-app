@@ -6,36 +6,38 @@ import Switch from "./switch";
 export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
     
     return (
-        <div className="flex h-full">
-            <div className="w-24 h-full flex flex-col pl-20 px-8 py-6">
+        <div className="flex h-full relative">
+            <div className="w-24 h-full flex flex-col border-l border-(--border-primary) px-8 py-6">
                 {/* logo */}
-                <div className="h-12 flex items-center font-bold text-xl">
+                <div className="h-12 flex justify-center font-bold text-xl">
                     داشبورد
                 </div>
 
                 {/* menu */}
                 <nav className="mt-6 flex-1">
                     <ul className="space-y-1">
-                        <SidebarItem lable="پروژه‌ها" icon="ki-folder" />
-                        <SidebarItem lable="منو" icon="ki-element-11" />
-                        <SidebarItem lable="اشتراک" icon="ki-credit-cart" />
-                        <SidebarItem lable="وظیفه‌ها" icon="ki-check-square" />
-                        <SidebarItem lable="اعلان‌ها" icon="ki-notification" />
-                        <SidebarItem lable="نویسندگان" icon="ki-profile-user" />
+                        <SidebarItem label="پروژه‌ها" icon="ki-folder" />
+                        <SidebarItem label="منو" icon="ki-element-11" />
+                        <SidebarItem label="اشتراک" icon="ki-credit-cart" />
+                        <SidebarItem label="وظیفه‌ها" icon="ki-check-square" />
+                        <SidebarItem label="اعلان‌ها" icon="ki-notification" />
+                        <SidebarItem label="نویسندگان" icon="ki-profile-user" />
                     </ul>
                 </nav>
 
                 {/* footer */}
-                <div className="flex flex-col flex-col-auto">
+                <div className="flex flex-col">
 
                 </div>
             </div>
-            <div className={`w-80 h-full min-h-0 flex flex-col border-x border-(--border-primary) px-3 py-6
+            <div className={`h-full min-h-0 flex flex-col bg-(--bg-primary) overflow-hidden
                 transition-all duration-300 ease-in-out
-                ${secondSidebarOpen ? "opacity-100 w-80" : "opacity-0 overflow-hidden w-0 pointer-events-none"}`}>
-
+                ${secondSidebarOpen 
+                    ? "opacity-100 w-80 px-3 py-6 border-l border-(--border-primary)" 
+                    : "opacity-0 w-0 px-0 py-6 border-l-0"}`}
+            >
                 {/* Search */}
-                <div className="flex relative gap-2">
+                <div className="flex w-full gap-2">
                     <SearchBox />
                     <FilterButton />
                 </div>
@@ -52,7 +54,7 @@ export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
 
                 {/* Footer */}
                 <button className="w-full min-w-0 py-3 mt-3 flex items-center justify-center gap-1 bg-(--bg-secondary) rounded-lg cursor-pointer
-                    transition-all ease-in-out hover:bg-(--hover-bg) hover:text-(--accent) shrink-0">
+                    transition-all ease-out hover:bg-(--hover-bg) hover:text-(--accent) shrink-0">
                     <i className="ki-duotone ki-document opacity-50">
                         <span className="path1"></span>
                         <span className="path2"></span>
@@ -62,18 +64,15 @@ export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
             </div>
             <button
                 onClick={() => setSecondSidebarOpen((current) => !current)}
-                className="relative self-end mb-6
+                // w-8 یعنی ۳۲ پیکسل. left-4- یعنی ۱۶ پیکسل میره سمت چپ که دقیقاً میفته وسط خط
+                className="absolute -left-4 bottom-20 z-50 
                     w-8 h-8 shrink-0 flex items-center justify-center
                     rounded-lg bg-(--bg-primary)
                     border border-(--border-primary)
-                    shadow-sm cursor-pointer z-50
+                    shadow-sm cursor-pointer
                     hover:bg-(--hover-bg) transition-colors"
             >
-                <i
-                    className={`ki-duotone ki-arrow-left text-xl
-                        transition-transform duration-300
-                        ${secondSidebarOpen ? "rotate-180" : "rotate-0"}`}
-                >
+                <i className={`ki-duotone ki-arrow-left text-xl transition-transform duration-300 ${secondSidebarOpen ? "rotate-180" : "rotate-0"}`}>
                     <span className="path1"></span>
                     <span className="path2"></span>
                 </i>
@@ -82,7 +81,7 @@ export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
     );
 }
 
-function SidebarItem({ lable, active, icon }) {
+function SidebarItem({ label, active, icon }) {
     return (
         <li
             className={`
@@ -105,14 +104,14 @@ function SidebarItem({ lable, active, icon }) {
 
             <span
                 className="
-                    pointer-events-none absolute right-full mr-3 top-1/2 -translate-y-1/2
-                    whitespace-nowrap rounded-md bg-gray-50 px-5 py-3 text-xs text-black
+                    pointer-events-none absolute right-full top-1/2 -translate-y-1/2
+                    whitespace-nowrap rounded-md bg-gray-50 px-5 py-3 text-xs text-(--text-primary)
                     drop-shadow-[0px_0px_14px_rgba(0,0,0,0.22)] shadow-black/45
                     opacity-0 scale-95 transition duration-150 ease-in-out
                     group-hover:opacity-100 group-hover:scale-100
                 "
             >
-                {lable}
+                {label}
                 <span
                     className="
                         absolute top-1/2 -translate-y-1/2 -right-1 w-2 h-2 rotate-45
@@ -152,10 +151,10 @@ function FilterButton(){
 
     return (
 
-        <div ref={dropdownRef} className="relative">
+        <div ref={dropdownRef} className="relative shrink-0">
             <button
                 onClick={() => setOpen(!open)}
-                className={`h-11 px-4 hover:text-(--accent) rounded-lg
+                className={`w-11 h-11 hover:text-(--accent) rounded-lg
                     ${open ? "bg-(--hover-bg) text-(--accent)" : "bg-(--bg-secondary)"}
                     hover:bg-(--hover-bg) transition-colors cursor-pointer
                 `}
@@ -180,7 +179,7 @@ function FilterButton(){
                 <div className="text-l font-bold">فیلتر تنظیمات</div>
                 <div className="border-(--border-primary)"></div>
                 <div className="py-5">
-                    <label className="form-lable font-medium">وضعیت:</label>
+                    <label className="form-label font-medium">وضعیت:</label>
                     <div>
                         <Dropdown
                         options={[
@@ -193,7 +192,7 @@ function FilterButton(){
                     </div>
                 </div>
                 <div className="">
-                    <label className="form-lable font-medium">نوع عضویت:</label>
+                    <label className="form-label font-medium">نوع عضویت:</label>
                     <div className="py-1">    
                         <input className="align-text-bottom px-4 w-4 h-4 rounded-md bg-(--bg-primary) accent-(--accent) cursor-pointer transition-all" type="checkbox"/>
                         <label className="px-1">
@@ -206,7 +205,7 @@ function FilterButton(){
                     </div>
                 </div>
                 <div className="">
-                    <label className="form-lable font-medium">اعلان‌ها:</label>
+                    <label className="form-label font-medium">اعلان‌ها:</label>
                     <Switch
                         checked={enabled}
                         onChange={setEnabled}
@@ -239,7 +238,6 @@ function SearchBox() {
         };
     }, []);
 
-
     const recentSearches = [
         { id: 45789, title: "مدیریت کاربران", icon: "ki-laptop" },
         { id: 84050, title: "آمار پروژه‌ها", icon: "ki-chart-simple" },
@@ -251,32 +249,39 @@ function SearchBox() {
     ];
 
     return (
-        <div ref={searchRef} className="flex">
-            <i className="ki-duotone ki-magnifier absolute right-6 top-8 -translate-y-1/2 opacity-80">
-                <span className="path1"></span>
-                <span className="path2"></span>
-            </i>
-            <input type="text" placeholder="جستجو..." onClick={() => setOpen(true)}
-                className="w-full h-11 transition-colors pr-11 rounded-lg
-                bg-(--bg-secondary) hover:bg-(--hover-bg) focus:bg-(--hover-bg) focus:outline-none focus:ring-0" />
+        <div ref={searchRef} className="relative flex-1 min-w-0">
+            
+            <div className="relative flex items-center w-full">
                 
+                <i className="ki-duotone ki-magnifier absolute right-3 text-(--text-secondary) opacity-70 pointer-events-none text-xl">
+                    <span className="path1"></span>
+                    <span className="path2"></span>
+                </i>
+                <input 
+                    type="text" 
+                    placeholder="جستجو..." 
+                    onClick={() => setOpen(true)}
+                    className="w-full h-11 -mr-4 pr-9 pl-4 transition-colors rounded-lg text-(--text-primary)
+                    bg-(--bg-secondary) hover:bg-(--hover-bg) focus:bg-(--hover-bg) focus:outline-none" 
+                />
+            </div>
+
             <div className={`fixed inset-0 z-40 transition-opacity duration-150
                 ${open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
                 onClick={() => setOpen(false)}
             />
 
-            <div className={`absolute shrink-0 top-full right-0 mt-2 w-full min-h-64 rounded-xl
+            <div className={`absolute top-full right-0 mt-2 w-80 min-h-64 rounded-xl
                 border border-(--border-primary) bg-(--bg-primary) shadow-lg p-4 z-50
                 origin-top transition-all duration-150 ease-out
-                ${open ? "opacity-100 scale-100 pointer-events-auto"
-                : "opacity-0 scale-95 pointer-events-none"}`}
+                ${open ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"}`}
             >
-                <div className="text-lg font-bold">جستجو</div>
+                <div className="text-sm font-bold text-(--text-secondary) mb-3">جستجوهای اخیر</div>
 
-                <div className="mt-4 max-h-64 overflow-y-scroll overscroll-contain overflow-x-hidden">
+                <div className="max-h-64 overflow-y-auto overscroll-contain overflow-x-hidden space-y-1">
                     {recentSearches.map((item) => (
-                        <div key={item.id} className="flex items-center py-3 rounded-lg">
-                            <i className={`ki-duotone ${item.icon} text-(--accent)`}>
+                        <div key={item.id} className="flex items-center py-2 px-2 rounded-lg hover:bg-(--hover-bg) transition-colors cursor-pointer group">
+                            <i className={`ki-duotone ${item.icon} text-(--text-secondary) group-hover:text-(--accent) transition-colors text-lg`}>
                                 <span className="path1"></span>
                                 <span className="path2"></span>
                                 <span className="path3"></span>
@@ -284,10 +289,10 @@ function SearchBox() {
                             </i>
 
                             <div className="flex-1 min-w-0 mr-3">
-                                <div className="truncate hover:text-(--accent) transition-colors cursor-pointer">
+                                <div className="truncate text-(--text-primary) text-sm font-medium transition-colors">
                                     {item.title}
                                 </div>
-                                <div className="mt-1 text-xs opacity-50">#{item.id}</div>
+                                <div className="mt-0.5 text-[11px] text-(--text-secondary)">#{item.id}</div>
                             </div>
                         </div>
                     ))}

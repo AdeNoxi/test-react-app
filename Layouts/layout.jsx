@@ -14,12 +14,12 @@ export default function Layout({ children }) {
     const [createAppOpen, setCreateAppOpen] = useState(false);
 
     return (
-        <div className="flex h-screen bg-(--bg-primary) text-gray-900">
+        <div className="flex h-screen bg-(--bg-primary) text-(--text-primary)">
 
             <aside
-                className={`bg-white shrink-0
-                    transition-[width] duration-300 ease-in-out
-                    ${secondSidebarOpen ? "w-104" : "w-28"}`}
+                className={`bg-(--bg-primary) shrink-0
+                    transition-all duration-300 ease-in-out
+                    ${secondSidebarOpen ? "w-104" : "w-24"}`}
             >
                 <Sidebar
                     secondSidebarOpen={secondSidebarOpen}
@@ -28,7 +28,7 @@ export default function Layout({ children }) {
             </aside>
 
             <div className="flex flex-1 min-w-0 flex-col">
-                <header className="h-14 bg-white py-11 border-b border-(--border-primary)">
+                <header className="h-14 bg-(--bg-primary) py-11 border-b border-(--border-primary)">
                     <Topbar chatOpen={chatOpen} setChatOpen={setChatOpen}
                         inviteOpen={inviteOpen} setInviteOpen={setInviteOpen}
                         createAppOpen={createAppOpen} setCreateAppOpen={setCreateAppOpen}/>
