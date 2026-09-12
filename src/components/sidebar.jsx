@@ -3,11 +3,24 @@ import Dropdown from "./dropdown";
 import Checkbox from "./checkbox";
 import Switch from "./switch";
 
+const Projects = [
+    { id: 1, title: "الماس جنوب", desc: "جیران مرادی", logo: "src/assets/media/svg/brand-logos/plurk.svg" },
+    { id: 2, title: "گزارش سریع", desc: "اندرس", logo: "src/assets/media/svg/brand-logos/vimeo.svg" },
+    { id: 3, title: "اکانت سیستم مدیریت محتوا", desc: "ساتراس وب", logo: "src/assets/media/svg/brand-logos/bebo.svg" },
+    { id: 4, title: "طراحی سایت", desc: "تیم ساتراس", logo: "src/assets/media/svg/brand-logos/kickstarter.svg" },
+    { id: 5, title: "هاست ابری", desc: "امنیت برتر", logo: "src/assets/media/svg/brand-logos/balloon.svg" },
+    { id: 6, title: "تالار گفتگو", desc: "توسعه‌دهنده", logo: "src/assets/media/svg/brand-logos/infography.svg" },
+    { id: 7, title: "پنل مدیریتی", desc: "حرفه‌ای و نامحدود", logo: "src/assets/media/svg/brand-logos/disqus.svg" },
+]
+
+const userAvatar = [
+    { id: 1, label: "", img: "src/assets/media/avatars/300-10.jpg" }
+]
 export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
     
     return (
         <div className="flex h-full relative">
-            <div className="w-24 h-full flex flex-col border-l border-(--border-primary) px-8 py-6">
+            <div className="w-24 h-full flex flex-col border-l border-(--border-primary) items-center py-6">
                 {/* logo */}
                 <div className="h-12 flex justify-center font-bold text-xl">
                     داشبورد
@@ -26,11 +39,39 @@ export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
                 </nav>
 
                 {/* footer */}
-                <div className="flex flex-col">
-
+                <div className="flex flex-col py-3">
+                    <div>
+                        <i className="ki-duotone ki-educare">
+                            <span path="1"></span>
+                            <span path="2"></span>
+                            <span path="3"></span>
+                            <span path="4"></span>
+                        </i>
+                    </div>
+                    <div>
+                        <i className="ki-duotone ki-chart-simple">
+                            <span path="1"></span>
+                            <span path="2"></span>
+                            <span path="3"></span>
+                            <span path="4"></span>
+                        </i>
+                    </div>
+                    <div>
+                        <i className="ki-duotone ki-element-11">
+                            <span path="1"></span>
+                            <span path="2"></span>
+                            <span path="3"></span>
+                            <span path="4"></span>
+                        </i>
+                    </div>
+                    <div className="w-14 h-14 rounded-xl">
+                        {userAvatar.map(item => (
+                            <img src={item.img} className="rounded-lg" />
+                        ))}
+                    </div>
                 </div>
             </div>
-            <div className={`h-full min-h-0 flex flex-col bg-(--bg-primary) overflow-hidden
+            <div className={`h-full min-h-0 flex flex-col bg-(--bg-primary)
                 transition-all duration-300 ease-in-out
                 ${secondSidebarOpen 
                     ? "opacity-100 w-80 px-3 py-6 border-l border-(--border-primary)" 
@@ -48,8 +89,21 @@ export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
                 </div>
 
                 {/* List */}
-                <div className="mt-8 flex-1 min-h-0 overflow-y-auto overscroll-contain">
-                    Projects...
+                <div className="mt-8 flex flex-col min-h-0 overflow-y-auto overscroll-contain">
+                    <a href="#">
+
+                        {Projects.map(item => (
+                            <div key={item.id} className="flex flex-1 gap-4 py-4">
+                                <div className="w-8 h-8">
+                                    <img src={item.logo} alt={item.title} />
+                                </div>
+                                <div>
+                                    <div className="font-bold">{item.title}</div>
+                                    <div className="text-sm">{item.desc}</div>
+                                </div>
+                            </div>
+                        ))}
+                    </a>
                 </div>
 
                 {/* Footer */}
@@ -64,7 +118,6 @@ export default function Sidebar({ secondSidebarOpen, setSecondSidebarOpen }) {
             </div>
             <button
                 onClick={() => setSecondSidebarOpen((current) => !current)}
-                // w-8 یعنی ۳۲ پیکسل. left-4- یعنی ۱۶ پیکسل میره سمت چپ که دقیقاً میفته وسط خط
                 className="absolute -left-4 bottom-20 z-50 
                     w-8 h-8 shrink-0 flex items-center justify-center
                     rounded-lg bg-(--bg-primary)
@@ -193,15 +246,9 @@ function FilterButton(){
                 </div>
                 <div className="">
                     <label className="form-label font-medium">نوع عضویت:</label>
-                    <div className="py-1">    
-                        <input className="align-text-bottom px-4 w-4 h-4 rounded-md bg-(--bg-primary) accent-(--accent) cursor-pointer transition-all" type="checkbox"/>
-                        <label className="px-1">
-                            نویسنده
-                        </label>
-                        <input type="checkbox"/>
-                        <label className="px-1">
-                            مشتری
-                        </label>
+                    <div className="flex gap-6 py-1">    
+                        <Checkbox label={"نویسنده"}/>
+                        <Checkbox label={"مشتری"}/>
                     </div>
                 </div>
                 <div className="">
@@ -258,7 +305,7 @@ function SearchBox() {
                     <span className="path2"></span>
                 </i>
                 <input 
-                    type="text" 
+                    type="search" 
                     placeholder="جستجو..." 
                     onClick={() => setOpen(true)}
                     className="w-full h-11 -mr-4 pr-9 pl-4 transition-colors rounded-lg text-(--text-primary)

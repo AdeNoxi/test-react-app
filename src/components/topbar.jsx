@@ -50,23 +50,6 @@ export default function Topbar({ chatOpen, setChatOpen, inviteOpen, setInviteOpe
                     </span>
                 </button>
 
-                {/* <button
-                    className="w-10 h-10 flex items-center justify-center rounded-lg bg-(--bg-secondary) hover:bg-(--hover-bg) hover:text-(--accent) transition-colors cursor-pointer"
-                >
-                    <i class="ki-duotone ki-night-day theme-light-show fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                        <span class="path3"></span>
-                        <span class="path4"></span>
-                        <span class="path5"></span>
-                        <span class="path6"></span>
-                        <span class="path7"></span>
-                        <span class="path8"></span>
-                        <span class="path9"></span>
-                        <span class="path10"></span>
-                    </i>
-                </button> */}
-
                 <div className="h-10 flex items-center p-1 rounded-lg bg-(--bg-secondary)">
                     <button
                         onClick={() => setTheme("light")}

@@ -1,4 +1,5 @@
-import React from 'react';
+import { useState } from "react";
+import Checkbox from "./checkbox";
 
 const membersData = [
   { id: 1, name: "نیلا آریامهر", skills: "HTML, JS, ReactJS", company: "ساتراس", role: "طراحی Web", progress: 50, color: "bg-emerald-500", avatar: "https://i.pravatar.cc/150?img=32" },
@@ -8,7 +9,28 @@ const membersData = [
   { id: 5, name: "پوریا دوستدار", skills: "HTML, JS, ReactJS", company: "جوادی", role: "کارگردان هنری", progress: 90, color: "bg-purple-500", avatar: "https://i.pravatar.cc/150?img=60" },
 ];
 
-export default function MembersTable() {
+export default function MembersTable({ setInviteOpen }) {
+
+  const [selectedRows, setSelectedRows] = useState([]);
+
+  const isAllSelected = selectedRows.length === membersData.length && membersData.length > 0;
+
+  const handleSelectAll = (isChecked) => {
+    if (isChecked) {
+      setSelectedRows(membersData.map(item => item.id));
+    } else {
+      setSelectedRows([]);
+    }
+  };
+
+  const handleSelectRow = (id, isChecked) => {
+    if (isChecked) {
+      setSelectedRows(prev => [...prev, id]);
+    } else {
+      setSelectedRows(prev => prev.filter(rowId => rowId !== id));
+    }
+  };
+
   return (
     <div className="bg-(--bg-primary) rounded-2xl p-6 shadow-sm border border-(--border-primary) h-full">
       
@@ -16,9 +38,11 @@ export default function MembersTable() {
       <div className="flex items-center justify-between mb-6">
         <div className="text-right">
           <h2 className="text-lg font-bold text-(--text-primary)">آمار اعضا</h2>
-          <span className="text-xs text-(--text-secondary)">تا ۵۰۰ عضو</span>
+          <span className="text-xs text-(--text-secondary)">بالای ۵۰۰ عضو</span>
         </div>
-        <button className="flex items-center gap-2 bg-(--bg-secondary) hover:bg-(--hover-bg) text-xs font-semibold px-4 py-2.5 rounded-lg text-(--text-primary) transition cursor-pointer">
+        <button 
+          onClick={() => setInviteOpen(true)}
+          className="flex items-center gap-2 bg-(--bg-secondary) hover:bg-(--hover-bg) text-xs font-semibold px-4 py-2.5 rounded-lg text-(--text-primary) transition cursor-pointer">
           <i className="ki-duotone ki-plus text-sm">
             <span className="path1"></span>
             <span className="path2"></span>
@@ -33,7 +57,10 @@ export default function MembersTable() {
           <thead>
             <tr className="text-(--text-secondary) font-normal border-b border-(--border-primary)">
               <th className="pb-3 w-8 pr-2">
-                <input type="checkbox" className="w-4 h-4 rounded accent-(--accent)" />
+                <Checkbox 
+                  checked={isAllSelected} 
+                  onChange={handleSelectAll} 
+                />
               </th>
               <th className="pb-3">نویسندگان</th>
               <th className="pb-3">کمپانی</th>
@@ -43,11 +70,19 @@ export default function MembersTable() {
           </thead>
           <tbody className="divide-y divide-(--border-primary)">
             {membersData.map((item) => (
-              <tr key={item.id} className="hover:bg-(--hover-bg) transition-colors">
+              <tr 
+                key={item.id} 
+                className={`transition-colors cursor-pointer ${
+                  selectedRows.includes(item.id) ? 'bg-(--hover-bg)' : 'hover:bg-(--hover-bg)'
+                }`}
+              >
                 
                 {/* 1. Checkbox */}
                 <td className="py-4 pr-2">
-                  <input type="checkbox" className="w-4 h-4 rounded accent-(--accent)" />
+                  <Checkbox 
+                    checked={selectedRows.includes(item.id)} 
+                    onChange={(isChecked) => handleSelectRow(item.id, isChecked)} 
+                  />
                 </td>
 
                 {/* 2. Avatar & User Info */}

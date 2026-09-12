@@ -43,7 +43,7 @@ export default function Layout({ children }) {
                 </header>
 
                 <main className="flex-1 overflow-y-auto p-6">
-                    <Outlet />
+                    <Outlet context={{ setInviteOpen }}/>
                 </main>
             </div>
 

@@ -1,66 +1,58 @@
 import { useId } from "react";
 
-export default function Checkbox({ checked, onChange, label, className = "", }) {
-  const id = useId();
+export default function Checkbox({ checked, onChange, label, disabled = false }) {
+    const id = useId();
 
-  return (
-    <label
-      htmlFor={id}
-      className={`flex items-center gap-3 cursor-pointer select-none ${className}`}
-    >
-      <input
-        id={id}
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="peer sr-only"
-      />
-
-      <span
-        className="
-          w-5
-          h-5
-          rounded-md
-          bg-(--bg-secondary)
-
-          transition-all
-          duration-200
-
-          peer-checked:bg-(--accent)
-          peer-checked:border-(--accent)
-
-          inline-flex
-          items-center
-          justify-center
-        "
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="
-            w-3.5
-            h-3.5
-            text-white
-
-            scale-0
-            peer-checked:scale-100
-
-            transition-transform
-          "
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+    return (
+        <label
+            htmlFor={id}
+            className={`
+                flex items-center gap-2.5 select-none
+                ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
+            `}
         >
-          <path d="M5 13l4 4L19 7" />
-        </svg>
-      </span>
+            {/* Checkbox Wrapper */}
+            <div className="relative w-5 h-5 flex items-center justify-center shrink-0">
+                <input
+                    id={id}
+                    type="checkbox"
+                    checked={checked}
+                    onChange={(e) => !disabled && onChange(e.target.checked)}
+                    disabled={disabled}
+                    className="
+                        peer appearance-none w-full h-full rounded-md m-0
+                        bg-(--bg-secondary)
+                        checked:bg-(--accent) checked:border-(--accent)
+                        transition-colors duration-200 cursor-pointer
+                        outline-none focus:ring-0
+                    "
+                />
+                
+                {/* Custom SVG Check Icon */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 peer-checked:opacity-100 transition-opacity duration-200 z-10">
+                    <svg 
+                        className="w-3.5 h-3.5 text-white" 
+                        viewBox="0 0 14 14" 
+                        fill="none" 
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path 
+                            d="M11.6666 3.5L5.24992 9.91667L2.33325 7" 
+                            stroke="currentColor" 
+                            strokeWidth="2" 
+                            strokeLinecap="round" 
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+                </div>
+            </div>
 
-      {label && (
-        <span className="text-(--text-primary)">
-          {label}
-        </span>
-      )}
-    </label>
-  );
+            {/* Label */}
+            {label && (
+                <span className="text-sm text-(--text-primary) font-medium transition-colors hover:text-(--accent)">
+                    {label}
+                </span>
+            )}
+        </label>
+    );
 }

@@ -1,4 +1,3 @@
-import React from 'react';
 import { BarChart, Bar, ResponsiveContainer, Tooltip, Cell } from 'recharts';
 
 const chartData = [
@@ -37,10 +36,10 @@ export default function SalesProcessingCard() {
     <div className="bg-(--bg-primary) rounded-2xl shadow-sm border border-(--border-primary) overflow-hidden flex flex-col h-full">
       
       {/* Chart Header */}
-      <div className="bg-(--accent) p-6 text-white flex flex-col justify-between h-72">
+      <div className="bg-(--accent) p-6 text-(--bg-primary) flex flex-col justify-between h-72">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold">پردازش فروش</h2>
-          <button className="text-white/80 hover:text-white p-1 transition-colors cursor-pointer">
+          <button className="text-(--bg-primary)/80 hover:text-(--bg-primary) p-1 transition-colors cursor-pointer">
             <i className="ki-duotone ki-element-plus text-xl">
               <span className="path1"></span>
               <span className="path2"></span>
@@ -56,7 +55,6 @@ export default function SalesProcessingCard() {
             <BarChart data={chartData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }} barGap={2}>
               <Tooltip cursor={{ fill: 'rgba(255,255,255,0.1)' }} content={<CustomTooltip />} />
               
-              {/* میله اول: درآمد (سفید) */}
               <Bar dataKey="revenue" fill="#ffffff" radius={[10, 10, 10, 10]} barSize={6}>
                 {chartData.map((entry, index) => (
                   <Cell key={`revenue-${index}`} className="hover:fill-white/80 transition-all duration-300" />

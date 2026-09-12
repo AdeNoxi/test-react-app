@@ -49,6 +49,22 @@ html, body, #root {
 
   /* States */
   --hover-bg: #ededed;
+
+  /* Semantic Colors */
+  --success: #50cd89;
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+
+  --info: #009ef7;
+  --info-soft: color-mix(in srgb, var(--info) 12%, transparent);
+
+  --warning: #ffc700;
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
+
+  --danger: #f1416c;
+  --danger-soft: color-mix(in srgb, var(--danger) 12%, transparent);
+
+  --purple: #7239ea;
+  --purple-soft: color-mix(in srgb, var(--purple) 12%, transparent);
 }
 
 .dark {
@@ -69,6 +85,22 @@ html, body, #root {
 
   /* States */
   --hover-bg: #1a2230;
+
+  /* Semantic Colors Dark */
+  --success: #47be7d;
+  --success-soft: color-mix(in srgb, var(--success) 15%, transparent);
+
+  --info: #009ef7;
+  --info-soft: color-mix(in srgb, var(--info) 15%, transparent);
+
+  --warning: #f6c000;
+  --warning-soft: color-mix(in srgb, var(--warning) 15%, transparent);
+
+  --danger: #d9214e;
+  --danger-soft: color-mix(in srgb, var(--danger) 15%, transparent);
+
+  --purple: #895cf2;
+  --purple-soft: color-mix(in srgb, var(--purple) 15%, transparent);
 }
 
 .home-grid {
